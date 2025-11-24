@@ -1,0 +1,136 @@
+/* --- Общие стили страницы --- */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+/* --- Основной фон --- */
+.app {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+
+  background-image: url('./assets/counter_pretty.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto; /* сохраняем оригинальный размер картинки */
+}
+
+/* --- Белая карточка --- */
+.counter-card {
+  background: #ffffff;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 70px 30px;     /* ↑ немного выше по высоте */
+  width: 280px;
+  text-align: center;
+  transform: scale(2.0);  /* масштаб, который тебе подошёл */
+  transform-origin: center center;
+}
+
+/* --- Цветной блок с числом --- */
+.counter-display {
+  background: linear-gradient(135deg, #fff47d, #b3f36e);
+  border-radius: 20px;
+  height: 280px;                 /* ← вытянули по высоте вверх */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -40px;             /* ← поднимаем вверх */
+  margin-bottom: 40px;           /* оставляем низ на месте */
+}
+
+.counter-display p {
+  font-size: 70px;
+  color: #222;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* --- Контейнер для кнопок --- */
+.counter-buttons {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+/* --- Кнопки --- */
+.counter-buttons button {
+  width: 65px;
+  height: 65px;
+  font-size: 20px;      /* было 28px — символы станут визуально тоньше */
+  font-weight: 400;     /* было bold (700) — теперь нормальная толщина */
+  border: none;
+  border-radius: 12px;
+  background-color: #f6f7fb;
+  color: #000;          /* чёрный знак + и – */
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.counter-buttons button:hover {
+  background-color: #e7ebf7;
+  transform: translateY(-2px);
+}
+
+
+/* === Responsive Design for Counter App === */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .counter-card {
+    transform: scale(1.3);
+    padding: 50px 25px;
+  }
+
+  .counter-display {
+    height: 220px;
+  }
+
+  .counter-display p {
+    font-size: 60px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 600px) {
+  .app {
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+  }
+
+  .counter-card {
+    width: 90%;
+    transform: scale(1);
+    padding: 40px 20px;
+  }
+
+  .counter-display {
+    height: 160px;
+  }
+
+  .counter-display p {
+    font-size: 44px;
+  }
+
+  .counter-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .counter-buttons button {
+    width: 80%;
+    height: 55px;
+    font-size: 18px;
+  }
+}
+
